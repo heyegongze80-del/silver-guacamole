@@ -1,0 +1,24 @@
+{
+    "name":"TypeScript Training",//VS Code 上で表示されるコンテナの名前です。複数のプロジェクトを管理するときに区別するために使います。
+    "build":{
+        "dockerfile":"Dockerfile"//どの Dockerfile を使ってコンテナを作るかを指定します。
+    },
+    "forwardPorts": [3004],//コンテナ内で動いているサービスのポートを、手元のPC（ホスト）に転送します。
+    "postCreateCommand": "npm install",//コンテナが作成された直後に自動で実行されるコマンドです。
+                                      //npm install は package.json に書かれた依存パッケージを自動でインストールします。
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.vscode-typescript-next",//最新言語サポート
+                "formulahendry.code-runner"//ファイルを右クリック → 「Run Code」でスクリプトを実行できる
+            ],
+            "settings": {
+                "code-runner.executorMap":{
+                "typescript":"npx tsx"//.ts ファイルを Code Runner で実行するときに使うコマンドを指定
+            },
+            "code-runner.runInTerminal":true//実行結果をターミナルに表示
+            }
+        }
+    }
+}
+//復元されたら困るので.jsonにメモは書かない
